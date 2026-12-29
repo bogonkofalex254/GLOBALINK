@@ -258,6 +258,74 @@
           <li><a href="contact.html">Eldoret, Kenya</a></li>
         </ul>
       </div>
+      <style>
+  #bot-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;
+    border:0;background:#0a7d4f;color:#fff;font-size:28px;cursor:pointer;z-index:9999;
+    box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  #bot-box{position:fixed;bottom:90px;right:20px;width:min(320px,90vw);height:min(420px,70vh);
+    background:#fff;color:#222;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);
+    display:flex;flex-direction:column;overflow:hidden;z-index:9999;font-family:sans-serif}
+  #bot-box[hidden]{display:none}
+  #bot-head{background:#0a7d4f;color:#fff;padding:12px;font-weight:bold}
+  #bot-log{flex:1;overflow-y:auto;padding:10px}
+  .msg{margin:6px 0;padding:8px 10px;border-radius:10px;background:#eee;width:fit-content;max-width:85%}
+  .me{background:#d6f5e6;margin-left:auto}
+  #bot-menu{padding:0 8px}
+  #bot-menu button{margin:3px;padding:5px 10px;border:1px solid #0a7d4f;border-radius:15px;
+    background:#fff;color:#0a7d4f;cursor:pointer}
+  #bot-form{display:flex;border-top:1px solid #ddd}
+  #bot-input{flex:1;border:0;padding:12px;outline:none}
+  #bot-form button{border:0;background:#0a7d4f;color:#fff;padding:0 16px}
+</style>
+
+<button id="bot-btn" aria-label="Open chat">💬</button>
+<div id="bot-box" hidden>
+  <div id="bot-head">Ask me anything</div>
+  <div id="bot-log"></div>
+  <div id="bot-menu"></div>
+  <form id="bot-form">
+    <input id="bot-input" placeholder="Type a message..." autocomplete="off">
+    <button>Send</button>
+  </form>
+</div>
+
+<script>
+  // Edit these answers
+  const answers = {
+    Skills:   "Systems, networks and cybersecurity.",
+    Projects: "See the Projects section on this page.",
+    Contact:  "Email me at you@example.com"
+  };
+
+  const $ = id => document.getElementById(id);
+  function say(text, mine) {
+    const d = document.createElement("div");
+    d.className = "msg" + (mine ? " me" : "");
+    d.textContent = text;
+    $("bot-log").appendChild(d);
+    $("bot-log").scrollTop = $("bot-log").scrollHeight;
+  }
+  function reply(q) {
+    say(q, true);
+    const key = Object.keys(answers).find(k =>
+      q.toLowerCase().includes(k.toLowerCase().replace(/s$/, "")));
+    say(key ? answers[key] : "Sorry, I didn't get that. Pick an option below.");
+  }
+  Object.keys(answers).forEach(k => {
+    const b = document.createElement("button");
+    b.textContent = k;
+    b.onclick = () => reply(k);
+    $("bot-menu").appendChild(b);
+  });
+  $("bot-btn").onclick = () => $("bot-box").hidden = !$("bot-box").hidden;
+  $("bot-form").onsubmit = e => {
+    e.preventDefault();
+    const q = $("bot-input").value.trim();
+    if (q) reply(q);
+    $("bot-input").value = "";
+  };
+  say("Hi! I'm Falex's assistant. How can I help?");
+</script>
       <div class="footer-col">
         <div class="footer-join">
           <h4>JOIN US</h4>
